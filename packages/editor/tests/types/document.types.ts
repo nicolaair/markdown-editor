@@ -5,6 +5,18 @@ import type * as Core from '../../src/core';
 import {YfmConfigsSpecs, type YfmConfigsSpecsOptions} from '../../src/extensions/specs';
 import {YfmSpecsPreset} from '../../src/presets/yfm-specs';
 
+interface PreviewEnvironment {
+    pageId: string;
+}
+
+export function shouldParseWithAnApplicationEnvironment(
+    parser: Core.Parser,
+    env: PreviewEnvironment,
+) {
+    const doc: Node = parser.parse('text', env);
+    return doc;
+}
+
 export function shouldExposeReadonlyDocumentAndSchema(editor: Core.WysiwygEditor) {
     const publicEditor: PublicPackage.WysiwygEditor = editor;
     const doc: Node = editor.doc;

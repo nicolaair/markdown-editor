@@ -4,9 +4,7 @@ import {
     registerContainerDirective,
     registerLeafBlockDirective,
 } from '@diplodoc/directive';
-import type {PluginSimple} from 'markdown-it';
-import type Core from 'markdown-it/lib/parser_core';
-import type Renderer from 'markdown-it/lib/renderer';
+import type {MarkdownIt, RendererRule, StateCore} from 'markdown-it';
 
 import {normalizeLinkUrl} from '../url';
 
@@ -57,13 +55,13 @@ const bannerImageHandler: LeafBlockDirectiveHandler = (state, params) => {
 };
 
 // A part without an image keeps its empty frame, as in the editor.
-const renderBannerImage: Renderer.RenderRule = (tokens, idx, options, _env, self) =>
+const renderBannerImage: RendererRule = (tokens, idx, options, _env, self) =>
     `<div class="${bannerImageFrameClassName}">${self.renderToken(tokens, idx, options)}</div>\n`;
 
 const contentOpenTokenName = `${bannerContentTokenName}_open`;
 const contentCloseTokenName = `${bannerContentTokenName}_close`;
 
-const hideEmptyContent: Core.RuleCore = ({tokens}) => {
+const hideEmptyContent = ({tokens}: StateCore) => {
     tokens.forEach((token, idx) => {
         const close = tokens[idx + 1];
         if (token.type === contentOpenTokenName && close?.type === contentCloseTokenName) {
@@ -78,7 +76,7 @@ const bannerCloseTokenName = `${bannerTokenName}_close`;
 
 // The horizontal alignment puts the text and the image side by side; a centered text leaves
 // no side for the image.
-const dropCenteredImage: Core.RuleCore = (state) => {
+const dropCenteredImage = (state: StateCore) => {
     const centered: boolean[] = [];
     state.tokens = state.tokens.filter((token) => {
         if (token.type === bannerOpenTokenName) {
@@ -90,7 +88,7 @@ const dropCenteredImage: Core.RuleCore = (state) => {
     });
 };
 
-export const bannerPlugin: PluginSimple = (md) => {
+export const bannerPlugin = (md: MarkdownIt) => {
     md.use(directiveParser());
     registerContainerDirective(md, {
         name: 'banner',
