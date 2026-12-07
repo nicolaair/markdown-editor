@@ -12,6 +12,8 @@ The updated extension packages require editor 16. Their previous peer range, `^1
 
 The editor uses Transform 5 and markdown-it 15.0.3 or later in the 15.x series. Transform 5 requires Node.js 24 or later.
 
+Import editor Markdown plugins without a file extension, for example `@gravity-ui/markdown-editor/markdown-it/color`.
+
 ## Integration changes
 
 - Replace the application-level `ThemeProvider` with `Provider` from `@gravity-ui/uikit` when configuring language, layout, mobile settings, or component defaults. `ThemeProvider` now configures only the theme and direction.
