@@ -4,7 +4,7 @@ import type {Command, EditorState} from 'prosemirror-state';
 import {findParentNodeOfType, hasParentNodeOfType} from 'prosemirror-utils';
 
 import type {ActionSpec} from '../../../../core';
-import {NoteAttrs} from '../const';
+import {NoteAttrs, NoteNode} from '../const';
 import {noteContentType, noteTitleType, noteType} from '../utils';
 
 export function isInsideYfmNote(state: EditorState) {
@@ -40,6 +40,7 @@ export const createYfmNote: Command = (state, dispatch) => {
 };
 
 export const toYfmNote: ActionSpec = {
+    node: NoteNode.Note,
     isEnable(state) {
         return createYfmNote(state);
     },

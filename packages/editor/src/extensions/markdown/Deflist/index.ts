@@ -1,6 +1,6 @@
 import type {Action, ExtensionAuto} from '../../../core';
 
-import {DeflistSpecs, type DeflistSpecsOptions} from './DeflistSpecs';
+import {DeflistNode, DeflistSpecs, type DeflistSpecsOptions} from './DeflistSpecs';
 import {splitDeflist, wrapToDeflist} from './commands';
 import {dlAction} from './const';
 
@@ -15,6 +15,7 @@ export const Deflist: ExtensionAuto<DeflistOptions> = (builder, opts) => {
 
     builder.addAction(dlAction, () => {
         return {
+            node: DeflistNode.List,
             isEnable: wrapToDeflist,
             run: wrapToDeflist,
         };

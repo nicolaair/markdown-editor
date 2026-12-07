@@ -1,6 +1,6 @@
 import type {ActionSpec} from '../../../core';
 
-import {VideoAttr} from './VideoSpecs/const';
+import {VideoAttr, videoNodeName} from './VideoSpecs/const';
 import type {VideoService} from './VideoSpecs/md-video';
 import {parseVideoUrl} from './VideoSpecs/md-video';
 import {videoType} from './VideoSpecs/utils';
@@ -11,6 +11,7 @@ export type VideoActionAttrs = {
 };
 
 export const addVideo: ActionSpec = {
+    node: videoNodeName,
     isEnable(state) {
         return state.selection.empty;
     },

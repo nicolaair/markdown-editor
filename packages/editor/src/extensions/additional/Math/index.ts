@@ -90,6 +90,7 @@ export const Math: ExtensionAuto<MathOptions> = (builder, opts) => {
                 return false;
             };
             return {
+                node: type.name,
                 isActive: (state) => hasParentNodeOfType(type)(state.selection),
                 isEnable: cmd,
                 run: cmd,

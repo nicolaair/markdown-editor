@@ -25,6 +25,7 @@ export const Color: ExtensionAuto = (builder) => {
     builder.addAction(colorAction, ({schema}) => {
         const type = colorType(schema);
         return {
+            mark: type.name,
             isActive: (state) => Boolean(isMarkActive(state, type)),
             isEnable: toggleMark(type),
             run: (state, dispatch, _view, attrs) => {

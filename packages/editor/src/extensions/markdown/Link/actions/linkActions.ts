@@ -24,6 +24,7 @@ export type LinkActionMeta = {
 export function linkCommand(markType: MarkType, deps: ExtensionDeps): ActionSpec {
     const normalizeUrl = normalizeUrlFactory(deps);
     return {
+        mark: markType.name,
         isActive(state) {
             return Boolean(isMarkActive(state, markType));
         },

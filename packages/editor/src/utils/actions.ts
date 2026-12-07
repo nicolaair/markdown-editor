@@ -12,6 +12,7 @@ export function defineActions<Keys extends string>(actions: Record<Keys, ActionS
 export function createToggleMarkAction(markType: MarkType): ActionSpec {
     const command = toggleMark(markType);
     return {
+        mark: markType.name,
         isActive: (state) => Boolean(isMarkActive(state, markType)),
         isEnable: command,
         run: command,
@@ -26,6 +27,7 @@ export function createToggleMarkAction(markType: MarkType): ActionSpec {
 export function createMarkdownInlineMarkAction(markType: MarkType): ActionSpec {
     const base = createToggleMarkAction(markType);
     return {
+        mark: base.mark,
         isActive: base.isActive,
         isEnable: (state, dispatch, view, attrs) => {
             const isBlocked =

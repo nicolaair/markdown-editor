@@ -1,6 +1,7 @@
 import {wrapIn} from 'prosemirror-commands';
 import type {ResolvedPos} from 'prosemirror-model';
 import type {Command} from 'prosemirror-state';
+import {findWrapping} from 'prosemirror-transform';
 
 import {isTextSelection} from 'src/utils';
 
@@ -26,7 +27,9 @@ export const toggleQuote: Command = (state, dispatch) => {
                 tr = tr.lift(range!, targetDepth - 1).scrollIntoView();
                 dispatch?.(tr);
             } else {
-                tr = tr.wrap(range!, [{type: qType}]).scrollIntoView();
+                const wrapping = range && findWrapping(range, qType);
+                if (!wrapping) return false;
+                tr = tr.wrap(range!, wrapping).scrollIntoView();
                 dispatch?.(tr);
             }
 

@@ -36,6 +36,7 @@ export const Blockquote: ExtensionAuto<BlockquoteOptions> = (builder, opts) => {
     builder.addAction(bqAction, ({schema}) => {
         const bq = blockquoteType(schema);
         return {
+            wrap: bq.name,
             isActive: (state) => hasParentNodeOfType(bq)(state.selection),
             isEnable: toggleQuote,
             run: toggleQuote,

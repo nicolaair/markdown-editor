@@ -6,6 +6,7 @@ import {YfmHtmlBlockConsts, yfmHtmlBlockNodeType} from './YfmHtmlBlockSpecs/cons
 import type {YfmHtmlBlockEntitySharedState} from './types';
 
 export const addYfmHtmlBlock: ActionSpec = {
+    node: YfmHtmlBlockConsts.NodeName,
     isEnable(state) {
         return state.selection.empty;
     },

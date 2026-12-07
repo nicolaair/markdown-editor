@@ -2,7 +2,7 @@ import type {Schema} from 'prosemirror-model';
 
 import type {ActionSpec} from '../../../core';
 
-import {imageType} from './ImageSpecs';
+import {imageNodeName, imageType} from './ImageSpecs';
 import {ImageAttr} from './const';
 
 export type AddImageAttrs = {
@@ -13,6 +13,7 @@ export type AddImageAttrs = {
 
 export const addImage = (schema: Schema): ActionSpec => {
     return {
+        node: imageNodeName,
         isEnable: (state) => state.selection.empty,
         run(state, dispatch, _view, attrs) {
             if (!state.selection.empty) return;

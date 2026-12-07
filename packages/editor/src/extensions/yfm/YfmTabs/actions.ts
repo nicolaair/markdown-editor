@@ -9,6 +9,7 @@ import {
     TabAttrs,
     TabPanelAttrs,
     TabsAttrs,
+    TabsNode,
     tabActiveClassname,
     tabPanelActiveClassname,
     tabPanelType,
@@ -57,6 +58,7 @@ export const createYfmTabsCommand: Command = (state, dispatch) => {
 };
 
 export const createYfmTabs = {
+    node: TabsNode.Tabs,
     isEnable: createYfmTabsCommand,
     run: createYfmTabsCommand,
 };

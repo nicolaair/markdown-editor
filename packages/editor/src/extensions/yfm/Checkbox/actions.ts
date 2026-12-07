@@ -5,6 +5,7 @@ import type {ActionSpec} from '../../../core';
 import {get$Cursor, isNodeSelection} from '../../../utils/selection';
 import {pType} from '../../base/BaseSchema';
 
+import {CheckboxNode} from './const';
 import {checkboxInputType, checkboxLabelType, checkboxType} from './utils';
 
 const createCheckbox = (schema: Schema, content?: Fragment | Node | Node[]) =>
@@ -61,6 +62,7 @@ export const addCheckboxCmd: Command = (state, dispatch) => {
 
 export const addCheckbox = (): ActionSpec => {
     return {
+        node: CheckboxNode.Checkbox,
         isEnable: addCheckboxCmd,
         run: addCheckboxCmd,
     };

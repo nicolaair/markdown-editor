@@ -45,6 +45,7 @@ const removeTable: Command = (state, dispatch) => {
 };
 
 export const createTableAction = ({markupParser}: ExtensionDeps): ActionSpec => ({
+    node: TableNode.Table,
     isActive: isIntoTable,
     isEnable: createTableFactory(markupParser),
     run: createTableFactory(markupParser),

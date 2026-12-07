@@ -4,7 +4,7 @@ import type {NodeType} from 'prosemirror-model';
 import {hasParentNodeOfType} from 'prosemirror-utils';
 
 import type {Action, ExtensionAuto} from '#core';
-import {linkType} from 'src/extensions';
+import {linkMarkName, linkType} from 'src/extensions';
 import {isMarkActive} from 'src/utils';
 import {wrappingInputRule} from 'src/utils/rulebuilders';
 
@@ -29,6 +29,7 @@ export const QuoteLink: ExtensionAuto = (builder) => {
         const quoteLink = quoteLinkType(schema);
 
         return {
+            wrap: quoteLink.name,
             isActive: (state) => hasParentNodeOfType(quoteLink)(state.selection),
             isEnable: toggleQuote,
             run: toggleQuote,
@@ -36,6 +37,7 @@ export const QuoteLink: ExtensionAuto = (builder) => {
     });
 
     builder.addAction(addLinkToQuoteLinkAction, (deps) => ({
+        mark: linkMarkName,
         isActive: (state) => Boolean(isMarkActive(state, linkType(state.schema))),
         isEnable: addQuoteLink(deps),
         run: addQuoteLink(deps),

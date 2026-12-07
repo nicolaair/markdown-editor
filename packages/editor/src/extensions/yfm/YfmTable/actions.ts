@@ -4,6 +4,7 @@ import {isDefaultOrEmptySelection} from 'src/utils/selection';
 
 import {pType} from '../../base/BaseSchema';
 
+import {YfmTableNode} from './const';
 import {yfmTableBodyType, yfmTableCellType, yfmTableRowType, yfmTableType} from './utils';
 
 export const createYfmTableCommand: Command = (state, dispatch) => {
@@ -38,6 +39,7 @@ export const createYfmTableCommand: Command = (state, dispatch) => {
 };
 
 export const createYfmTable = {
+    node: YfmTableNode.Table,
     isEnable: createYfmTableCommand,
     run: createYfmTableCommand,
 };

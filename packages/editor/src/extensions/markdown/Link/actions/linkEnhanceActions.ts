@@ -6,7 +6,7 @@ import {isNodeSelection} from '../../../../utils';
 import {isMarkActive} from '../../../../utils/marks';
 import {type ImageRendererState, imageRendererKey} from '../../../yfm/ImgSize/const';
 import {imageType} from '../../Image/ImageSpecs';
-import {LinkAttr, linkType} from '../LinkSpecs';
+import {LinkAttr, linkMarkName, linkType} from '../LinkSpecs';
 import {addLinkPlaceholder} from '../PlaceholderWidget/commands';
 import {removeLink} from '../commands';
 
@@ -62,6 +62,7 @@ export const addLinkCmd2 = (deps: ExtensionDeps): Command =>
     chainCommands(removeLink, addEmptyLink, addLinkPlaceholder(deps));
 
 export const linkActionSpec2 = (deps: ExtensionDeps): ActionSpec => ({
+    mark: linkMarkName,
     isActive: (state) => Boolean(isMarkActive(state, linkType(state.schema))),
     isEnable: addLinkCmd2(deps),
     run: addLinkCmd2(deps),

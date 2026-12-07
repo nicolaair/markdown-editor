@@ -3,7 +3,7 @@ import type {Fragment, Node, Schema} from '#pm/model';
 import {type Command, TextSelection} from '#pm/state';
 import {findParentNodeClosestToPos} from '#pm/utils';
 
-import {YfmCutClassName, cutContentType, cutTitleType, cutType} from '../const';
+import {CutNode, YfmCutClassName, cutContentType, cutTitleType, cutType} from '../const';
 
 const createYfmCutNode = (schema: Schema) => (content?: Node | Node[] | Fragment) => {
     const className = `${YfmCutClassName.Cut} ${YfmCutClassName.Open}` as const;
@@ -61,6 +61,7 @@ export const createYfmCut: Command = (state, dispatch) => {
 };
 
 export const toYfmCut: ActionSpec = {
+    node: CutNode.Cut,
     isEnable(state) {
         return createYfmCut(state);
     },

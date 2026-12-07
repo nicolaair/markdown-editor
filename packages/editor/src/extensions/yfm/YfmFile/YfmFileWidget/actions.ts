@@ -1,5 +1,6 @@
 import type {ActionSpec, ExtensionDeps} from '../../../../core';
 import type {FileUploadHandler} from '../../../../utils/upload';
+import {yfmFileNodeName} from '../YfmFileSpecs';
 
 import {addWidget} from './widget';
 
@@ -7,6 +8,7 @@ export const addFileWidget: (deps: ExtensionDeps, uploadFiles?: FileUploadHandle
     deps,
     uploadFiles,
 ) => ({
+    node: yfmFileNodeName,
     isEnable: (state) => state.selection.empty,
     run(state, dispatch) {
         if (!state.selection.empty) return;

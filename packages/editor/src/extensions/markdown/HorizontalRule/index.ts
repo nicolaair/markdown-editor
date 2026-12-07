@@ -41,6 +41,7 @@ export const HorizontalRule: ExtensionAuto = (builder) => {
     builder.addAction(hrAction, ({schema}) => {
         const cmd = addHr(horizontalRuleType(schema));
         return {
+            node: horizontalRuleNodeName,
             isActive: (state) => isHrSelection(state.selection),
             isEnable: cmd,
             run: cmd,

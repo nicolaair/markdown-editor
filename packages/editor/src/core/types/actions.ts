@@ -9,6 +9,12 @@ export type CommandWithAttrs<T = Record<string, string>> = (
 ) => boolean;
 
 export interface ActionSpec {
+    /** Name of the node the action inserts. The action is disabled where the schema does not accept the node. */
+    node?: string;
+    /** Name of the mark the action applies. The action is disabled where the schema does not accept the mark. */
+    mark?: string;
+    /** Name of the node the action wraps the selection in. The action is disabled where the selection cannot be wrapped in it. */
+    wrap?: string;
     /** @default () => false */
     isActive?(state: EditorState): boolean;
     isEnable(

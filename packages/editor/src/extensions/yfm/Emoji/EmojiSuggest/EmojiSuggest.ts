@@ -4,7 +4,7 @@ import {
     type AutocompleteItem,
     openAutocomplete,
 } from '../../../behavior/Autocomplete';
-import type {EmojiSpecsOptions} from '../EmojiSpecs';
+import {EmojiConsts, type EmojiSpecsOptions} from '../EmojiSpecs';
 
 import {EmojiHandler} from './EmojiHandler';
 import {DecoClassName} from './const';
@@ -34,6 +34,7 @@ export const EmojiSuggest: ExtensionAuto<EmojiSpecsOptions> = (builder, {defs, s
 
     builder.addAction(emojiSuggestActionName, () => {
         return {
+            node: EmojiConsts.NodeName,
             isEnable: (state) => {
                 return state.selection.empty;
             },

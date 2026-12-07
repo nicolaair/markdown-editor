@@ -6,6 +6,7 @@ import {MermaidConsts} from './MermaidSpecs';
 import type {MermaidEntitySharedState} from './types';
 
 export const addMermaid: ActionSpec = {
+    node: MermaidConsts.NodeName,
     isEnable(state) {
         return state.selection.empty;
     },
