@@ -76,7 +76,6 @@ export type PlaygroundProps = {
     onChangeSplitModeEnabled?: (splitModeEnabled: boolean) => void;
     directiveSyntax?: DirectiveSyntaxValue;
     disabledHTMLBlockModes?: EmbeddingMode[];
-    disableMarkdownItAttrs?: boolean;
     markupParseHtmlOnPaste?: boolean;
     style?: React.CSSProperties;
     storyAdditionalControls?: Record<string, any>;
@@ -130,7 +129,6 @@ export const Playground = memo<PlaygroundProps>((props) => {
         experimental,
         directiveSyntax,
         disabledHTMLBlockModes,
-        disableMarkdownItAttrs,
         markupParseHtmlOnPaste,
         style,
         storyAdditionalControls,
@@ -167,12 +165,11 @@ export const Playground = memo<PlaygroundProps>((props) => {
                     table_ignoreSplittersInBlockMath: true,
                     table_ignoreSplittersInInlineMath: true,
                 }}
-                disableMarkdownItAttrs={disableMarkdownItAttrs}
                 htmlRuntimeConfig={htmlRuntimeConfig}
                 onHeadingEdit={(line, source) => setHeadingEdit({line, source})}
             />
         ),
-        [sanitizeHtml, htmlRuntimeConfig, disableMarkdownItAttrs],
+        [sanitizeHtml, htmlRuntimeConfig],
     );
 
     const logger = useMemo(() => new Logger2().nested({env: 'playground'}), []);
@@ -185,7 +182,6 @@ export const Playground = memo<PlaygroundProps>((props) => {
             preset: 'full',
             wysiwygConfig: {
                 placeholderOptions,
-                disableMarkdownAttrs: disableMarkdownItAttrs,
                 extensions: (builder) => {
                     builder
                         .use(LatexExtension, {
@@ -319,7 +315,6 @@ export const Playground = memo<PlaygroundProps>((props) => {
             experimental?.preserveEmptyRows,
             experimental?.tabFocusMode,
             directiveSyntax,
-            disableMarkdownItAttrs,
             markupParseHtmlOnPaste,
         ],
     );
