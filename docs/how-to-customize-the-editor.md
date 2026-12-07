@@ -11,7 +11,3 @@ You can use CSS variables to make editor contents fit your own needs
 | `--g-md-toolbar-sticky-offset` | Toolbar offset in sticky mode | top | 0px |
 | `--g-md-toolbar-sticky-border` | Toolbar border in sticky mode | border | 1px solid var(--g-color-line-generic-solid) |
 | `--g-md-editor-padding` | Editor contents padding | padding | 0px |
-
-### Markdown attributes
-
-The editor keeps generic Markdown attributes such as `Text{#anchor}` as text. YFM headings still accept explicit IDs such as `## Title {#anchor}`. Remove `wysiwygConfig.disableMarkdownAttrs` and the `attrs` and `disableAttrs` options from `yfmConfigs` when upgrading.
