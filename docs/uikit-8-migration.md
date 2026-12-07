@@ -12,7 +12,7 @@ The updated extension packages require editor 16. Their previous peer range, `^1
 
 The editor uses Transform 5 and markdown-it 15.0.3 or later in the 15.x series. Transform 5 requires Node.js 24 or later.
 
-Import editor Markdown plugins without a file extension, for example `@gravity-ui/markdown-editor/markdown-it/color`.
+Import editor Markdown plugins without a file extension, for example `@gravity-ui/markdown-editor/markdown-it/mark`. For color, install `@diplodoc/color-extension@^2.0.0` and import `{colorPlugin}` from it.
 
 ## Integration changes
 
