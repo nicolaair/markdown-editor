@@ -34,4 +34,4 @@ In dark YFM content, the link color overrides the text color of a Page Construct
 
 ## YFM table alignment
 
-With `newCellAlignSyntax` enabled, the editor continues to write `align`. It preserves `align="bottom-center"` when opening and saving a document. Transform 5.0.0 ignores that value in rendered HTML. A follow-up will migrate the editor to the separate `halign` and `valign` attributes.
+Cell background controls are enabled for YFM tables. Remove the `cellBackground` and `newCellAlignSyntax` options when upgrading. The editor reads older alignment classes and saves alignment in the cell attribute, for example `::{align="bottom-center"}`. Transform 5.0.0 ignores that value in rendered HTML. A follow-up will migrate the editor to the separate `halign` and `valign` attributes.
