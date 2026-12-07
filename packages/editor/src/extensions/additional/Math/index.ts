@@ -6,6 +6,7 @@ import {hasParentNodeOfType} from 'prosemirror-utils';
 import type {Action, ExtensionAuto} from '../../../core';
 import {inlineNodeInputRule} from '../../../utils/inputrules';
 import {textblockTypeInputRule} from '../../../utils/rulebuilders';
+import {canInsertNode} from '../../../utils/schema';
 import {isTextSelection} from '../../../utils/selection';
 
 import {MathSpecs} from './MathSpecs';
@@ -91,7 +92,7 @@ export const Math: ExtensionAuto<MathOptions> = (builder, opts) => {
             };
             return {
                 isActive: (state) => hasParentNodeOfType(type)(state.selection),
-                isEnable: cmd,
+                isEnable: (state) => canInsertNode(state.selection.$from, type) && cmd(state),
                 run: cmd,
             };
         })

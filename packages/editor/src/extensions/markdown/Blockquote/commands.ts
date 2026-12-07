@@ -1,6 +1,7 @@
 import {lift, wrapIn} from 'prosemirror-commands';
 import type {ResolvedPos} from 'prosemirror-model';
 import type {Command} from 'prosemirror-state';
+import {findWrapping} from 'prosemirror-transform';
 
 import {joinPreviousBlock} from '../../../commands/join';
 import '../../../types/spec';
@@ -34,7 +35,9 @@ export const toggleQuote: Command = (state, dispatch) => {
             if (isBlockqouteNode($cursor.node(targetDepth))) {
                 dispatch?.(state.tr.lift(range!, targetDepth - 1).scrollIntoView());
             } else {
-                dispatch?.(state.tr.wrap(range!, [{type: qType}]).scrollIntoView());
+                const wrapping = range && findWrapping(range, qType);
+                if (!wrapping) return false;
+                dispatch?.(state.tr.wrap(range!, wrapping).scrollIntoView());
             }
             return true;
         }

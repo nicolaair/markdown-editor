@@ -1,4 +1,5 @@
 import type {ActionSpec} from '../../../core';
+import {canInsertNode} from '../../../utils/schema';
 
 import {VideoAttr} from './VideoSpecs/const';
 import type {VideoService} from './VideoSpecs/md-video';
@@ -12,7 +13,9 @@ export type VideoActionAttrs = {
 
 export const addVideo: ActionSpec = {
     isEnable(state) {
-        return state.selection.empty;
+        return (
+            state.selection.empty && canInsertNode(state.selection.$from, videoType(state.schema))
+        );
     },
     run(state, dispatch, _view, attrs: VideoActionAttrs) {
         if (!state.selection.empty) return;

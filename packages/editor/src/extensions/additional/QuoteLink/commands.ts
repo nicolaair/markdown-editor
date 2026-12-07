@@ -1,7 +1,10 @@
-import {wrapIn} from 'prosemirror-commands';
+import {toggleMark, wrapIn} from 'prosemirror-commands';
 import type {ResolvedPos} from 'prosemirror-model';
 import type {Command} from 'prosemirror-state';
+import {findWrapping} from 'prosemirror-transform';
 
+import type {ExtensionDeps} from '#core';
+import {linkType} from 'src/extensions/markdown/Link/LinkSpecs';
 import {isTextSelection} from 'src/utils';
 
 import '../../../types/spec';
@@ -26,7 +29,9 @@ export const toggleQuote: Command = (state, dispatch) => {
                 tr = tr.lift(range!, targetDepth - 1).scrollIntoView();
                 dispatch?.(tr);
             } else {
-                tr = tr.wrap(range!, [{type: qType}]).scrollIntoView();
+                const wrapping = range && findWrapping(range, qType);
+                if (!wrapping) return false;
+                tr = tr.wrap(range!, wrapping).scrollIntoView();
                 dispatch?.(tr);
             }
 
@@ -45,4 +50,8 @@ function getBlockRange($pos: ResolvedPos, depth?: number) {
     return $before.blockRange($after);
 }
 
-export const addQuoteLink = addQuoteLinkPlaceholder;
+export const addQuoteLink =
+    (deps: ExtensionDeps): Command =>
+    (state, dispatch, view) =>
+        toggleMark(linkType(state.schema))(state) &&
+        addQuoteLinkPlaceholder(deps)(state, dispatch, view);

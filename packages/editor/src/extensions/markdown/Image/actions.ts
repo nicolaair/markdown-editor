@@ -1,6 +1,7 @@
 import type {Schema} from 'prosemirror-model';
 
 import type {ActionSpec} from '../../../core';
+import {canInsertNode} from '../../../utils/schema';
 
 import {imageType} from './ImageSpecs';
 import {ImageAttr} from './const';
@@ -13,7 +14,8 @@ export type AddImageAttrs = {
 
 export const addImage = (schema: Schema): ActionSpec => {
     return {
-        isEnable: (state) => state.selection.empty,
+        isEnable: (state) =>
+            state.selection.empty && canInsertNode(state.selection.$from, imageType(schema)),
         run(state, dispatch, _view, attrs) {
             if (!state.selection.empty) return;
 

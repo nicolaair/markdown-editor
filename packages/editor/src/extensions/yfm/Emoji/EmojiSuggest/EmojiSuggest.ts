@@ -1,10 +1,11 @@
 import type {Action, ExtensionAuto} from '../../../../core';
+import {canInsertNode} from '../../../../utils/schema';
 import {
     Autocomplete,
     type AutocompleteItem,
     openAutocomplete,
 } from '../../../behavior/Autocomplete';
-import type {EmojiSpecsOptions} from '../EmojiSpecs';
+import {EmojiConsts, type EmojiSpecsOptions} from '../EmojiSpecs';
 
 import {EmojiHandler} from './EmojiHandler';
 import {DecoClassName} from './const';
@@ -34,9 +35,9 @@ export const EmojiSuggest: ExtensionAuto<EmojiSpecsOptions> = (builder, {defs, s
 
     builder.addAction(emojiSuggestActionName, () => {
         return {
-            isEnable: (state) => {
-                return state.selection.empty;
-            },
+            isEnable: (state) =>
+                state.selection.empty &&
+                canInsertNode(state.selection.$from, state.schema.nodes[EmojiConsts.NodeName]),
             run: (_s, _d, view, attrs?: EmojiSuggestActionAttrs) => {
                 return openAutocomplete(view, ':', attrs?.text);
             },

@@ -2,6 +2,7 @@ import isNumber from 'is-number';
 import type {Schema} from 'prosemirror-model';
 
 import type {ActionSpec} from '../../../core';
+import {canInsertNode} from '../../../utils/schema';
 import {type AddImageAttrs as AddImageAttrsBase, imageType} from '../../markdown/Image';
 
 import {ImgSizeAttr} from './const';
@@ -13,7 +14,8 @@ export type AddImageAttrs = AddImageAttrsBase & {
 
 export const addImage = (schema: Schema): ActionSpec => {
     return {
-        isEnable: (state) => state.selection.empty,
+        isEnable: (state) =>
+            state.selection.empty && canInsertNode(state.selection.$from, imageType(schema)),
         run(state, dispatch, _view, attrs) {
             if (!state.selection.empty) return;
 
